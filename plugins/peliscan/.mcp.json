@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "peliscan": {
+      "type": "http",
+      "url": "https://peliscan.com/mcp"
+    }
+  }
+}

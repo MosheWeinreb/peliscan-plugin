@@ -1,0 +1,30 @@
+name: Site request
+description: A public page that Peliscan can't read yet, or data you want as a ready-made API
+title: "Site request: "
+labels: ["site-request"]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Page URL
+      description: One public page. No pages behind a login, please.
+      placeholder: https://example.com/products/1
+    validations:
+      required: true
+  - type: textarea
+    id: fields
+    attributes:
+      label: Fields you need
+      placeholder: name, price, currency, in stock
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened
+      description: Paste the error code and message Peliscan returned, if any.
+  - type: dropdown
+    id: refresh
+    attributes:
+      label: How often would you refresh it?
+      options: [Once, Daily, Hourly, More often]

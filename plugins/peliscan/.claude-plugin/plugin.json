@@ -1,0 +1,22 @@
+{
+  "name": "peliscan",
+  "version": "0.3.0",
+  "description": "Turn any public web page into a reusable data API: structured JSON with source evidence, refreshed later with plain code and no AI.",
+  "author": {
+    "name": "Peliscan",
+    "url": "https://peliscan.com"
+  },
+  "homepage": "https://peliscan.com",
+  "repository": "https://github.com/MosheWeinreb/peliscan-plugin",
+  "license": "MIT",
+  "keywords": [
+    "data",
+    "web",
+    "extraction",
+    "scraping",
+    "mcp",
+    "api"
+  ],
+  "privacyPolicyUrl": "https://peliscan.com/privacy",
+  "icon": ".claude-plugin/icon.png"
+}

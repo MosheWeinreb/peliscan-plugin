@@ -1,0 +1,19 @@
+{
+  "name": "peliscan",
+  "owner": { "name": "Peliscan", "url": "https://peliscan.com" },
+  "metadata": {
+    "description": "Turn any public web page into a reusable data API for your agent."
+  },
+  "plugins": [
+    {
+      "name": "peliscan",
+      "source": "./plugins/peliscan",
+      "description": "Get structured, source-backed data from a URL once, then refresh it as a saved API with no new AI learning.",
+      "version": "0.3.0",
+      "homepage": "https://peliscan.com",
+      "license": "MIT",
+      "keywords": ["data", "web", "extraction", "scraping", "mcp", "api"],
+      "category": "data"
+    }
+  ]
+}
