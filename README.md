@@ -5,48 +5,73 @@
 <h1 align="center">Peliscan</h1>
 
 <p align="center">
-  <strong>Turn any public web page into an API your agent can call again.</strong><br>
-  Ask once for the fields you need. Get JSON with source evidence. Refresh it later with plain code and no AI.
+  <strong>Turn a website into your agent's API.</strong><br>
+  Ask once for the fields you need. Get JSON with the source of every value. Fetch fresh values again, in the same format, with plain code and no AI.
+</p>
+
+<p align="center">
+  <a href="https://cursor.com/en/install-mcp?name=peliscan&config=eyJ1cmwiOiJodHRwczovL3BlbGlzY2FuLmNvbS9tY3AifQ%3D%3D"><img alt="Add to Cursor" src="https://cursor.com/deeplink/mcp-install-dark.svg" height="32"></a>
+  <a href="https://insiders.vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%7B%22name%22%3A%22peliscan%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fpeliscan.com%2Fmcp%22%7D"><img alt="Install in VS Code" src="https://img.shields.io/badge/Install%20in%20VS%20Code-0098FF?style=for-the-badge&logo=visualstudiocode&logoColor=white" height="32"></a>
+  <a href="#claude-code"><img alt="Add to Claude Code" src="https://img.shields.io/badge/Add%20to%20Claude%20Code-d97757?style=for-the-badge&logo=claude&logoColor=white" height="32"></a>
+  <a href="#claude-and-chatgpt"><img alt="Add to Claude or ChatGPT" src="https://img.shields.io/badge/Claude%20%C2%B7%20ChatGPT-191b17?style=for-the-badge&logoColor=white" height="32"></a>
 </p>
 
 <p align="center">
   <a href="https://registry.modelcontextprotocol.io/"><img alt="MCP Registry" src="https://img.shields.io/badge/MCP%20Registry-com.peliscan%2Fpeliscan-0f766e"></a>
-  <a href="#claude-code-plugin"><img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-d97757"></a>
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-blue"></a>
   <a href="https://github.com/MosheWeinreb/peliscan-plugin/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/MosheWeinreb/peliscan-plugin?style=social"></a>
 </p>
 
 <p align="center">
-  <a href="#install-in-30-seconds">Install</a> ·
+  <a href="#install">Install</a> ·
   <a href="#try-it">Try it</a> ·
+  <a href="#which-tool-when">Which tool when</a> ·
   <a href="#use-cases">Use cases</a> ·
-  <a href="#tools">Tools</a> ·
   <a href="https://peliscan.com">peliscan.com</a>
 </p>
 
 ---
 
-## Why Peliscan
+## Without Peliscan / With Peliscan
 
-Agents are good at reading one page once. They are slow and expensive at reading the same page every day.
+**Without it,** your agent re-reads the same page every time you ask:
 
-Peliscan learns a page **once**, saves the mapping as a recipe, and replays it with plain code. Your agent gets the same fields, in the same shape, every time.
+- ❌ It pays for a full page read on every refresh.
+- ❌ Field names and shapes drift from one run to the next.
+- ❌ You can't tell where a value came from, or whether it was guessed.
+
+**With it,** your agent asks once and then calls a saved API:
+
+- ✅ The first request maps your fields to the page. Every refresh after that is plain code, **0 AI calls**.
+- ✅ The same JSON shape every time, so you can diff it, chart it or put it in a sheet.
+- ✅ Every value comes with **evidence**: the URL and the place on the page it was read from.
+
+```text
+Use Peliscan to get the product name, price and stock status from https://shop.example/p/1. Save it.
+... tomorrow ...
+Refresh that Peliscan recipe and tell me what changed.
+```
 
 | | First request | Every refresh after |
 |---|---|---|
 | What happens | AI maps your fields to the page, then code extracts them | Saved recipe, code only |
 | AI calls | Yes, once | **0** |
 | Output | JSON plus where each value was found | Same JSON shape, fresh values |
-| Cost | About 50 credits | **1 credit** (5 if the site needs a browser) |
-| Speed (measured on a simple page) | About 2.8 s | **About 0.24 s p50** |
+| Credits | About 50 | **1** (5 if the site needs a browser) |
 
-Speed numbers come from [Peliscan's published measurements](https://peliscan.com/data-proof.json). Heavier or protected sites take longer.
-
-## Install in 30 seconds
+## Install
 
 Every client uses the same hosted server, `https://peliscan.com/mcp`. You sign in in your browser the first time, and you never paste a key into chat. The free plan includes 1,000 credits a month with no card.
 
-### Claude Code plugin
+### Claude Code
+
+```
+claude mcp add --transport http peliscan https://peliscan.com/mcp
+```
+
+Then type `/mcp`, choose `peliscan` and sign in.
+
+Want the skill that tells Claude when to use Peliscan as well? Install the plugin instead:
 
 ```
 /plugin install peliscan --marketplace MosheWeinreb/peliscan-plugin
@@ -54,31 +79,45 @@ Every client uses the same hosted server, `https://peliscan.com/mcp`. You sign i
 
 On Claude Code older than 2.1.275, use two steps: `/plugin marketplace add MosheWeinreb/peliscan-plugin`, then `/plugin install peliscan@peliscan`.
 
-Then type `/mcp` and sign in to Peliscan. The plugin adds the MCP server and a skill that tells Claude when to use it.
+### Cursor and VS Code
 
-Prefer no plugin? One line does it:
+Click **Add to Cursor** or **Install in VS Code** at the top of this page, then sign in when the editor asks.
 
+<details>
+<summary>Manual setup for Cursor, VS Code and VS Code Insiders</summary>
+
+Add this to `~/.cursor/mcp.json` (Cursor) or run **MCP: Add Server** → HTTP (VS Code):
+
+```json
+{
+  "mcpServers": {
+    "peliscan": { "url": "https://peliscan.com/mcp" }
+  }
+}
 ```
-claude mcp add --transport http peliscan https://peliscan.com/mcp
-```
 
-### Claude (web and desktop)
+VS Code Insiders: [one-click install](https://insiders.vscode.dev/redirect?url=vscode-insiders%3Amcp%2Finstall%3F%7B%22name%22%3A%22peliscan%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fpeliscan.com%2Fmcp%22%7D).
+
+</details>
+
+### Claude and ChatGPT
+
+<details>
+<summary>Claude (web and desktop)</summary>
 
 Settings → Connectors → **Add custom connector** → URL `https://peliscan.com/mcp` → Connect, then sign in.
 
-### ChatGPT
+</details>
+
+<details>
+<summary>ChatGPT</summary>
 
 Settings → Connectors → add a custom connector with URL `https://peliscan.com/mcp` and client ID `peliscan-chatgpt`, then sign in.
 
-### Cursor
+</details>
 
-[Add Peliscan to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=peliscan&config=eyJ1cmwiOiJodHRwczovL3BlbGlzY2FuLmNvbS9tY3AifQ==), then sign in when Cursor asks.
-
-### VS Code
-
-Command Palette → **MCP: Add Server** → HTTP → `https://peliscan.com/mcp` → name it `peliscan`, start it and sign in.
-
-### Codex
+<details>
+<summary>Codex</summary>
 
 Add this to your Codex config, then run `codex mcp login peliscan`:
 
@@ -95,13 +134,23 @@ callback_url = "http://127.0.0.1:43127/callback"
 callback_port = 43127
 ```
 
+</details>
+
+### Tip: make it automatic
+
+Add one line to your `CLAUDE.md`, `AGENTS.md` or Cursor rules so you never have to say "use Peliscan":
+
+```text
+When I ask for data from a specific web page, use Peliscan get_data and save the recipe. When I ask for the same data again, use run_data.
+```
+
 ## Try it
 
 **1. Check that it works.** This uses a ready-made API, so it costs 1 credit and needs no learning:
 
 > Use Peliscan run_api with `creator.nasa-houston.releases.v1` and show me the 5 newest episodes.
 
-**2. Track a price.** Paste any public product page:
+**2. Track a price.** Paste a public product page:
 
 > Use Peliscan to get the product name, price, currency and in-stock status from https://… and save it so I can refresh it.
 
@@ -124,19 +173,21 @@ More prompts are in [examples/prompts.md](examples/prompts.md).
 - **Public data feeds.** Read JSON endpoints, PDFs and feeds the same way as HTML pages.
 - **Flight notices.** Ready-made APIs such as `aviation.notam.faa.v1` return NOTAMs by airport.
 
-## Tools
+## Which tool when
 
 Most work needs only the first three.
 
-| Tool | What it does |
-|---|---|
-| `get_data` | New URL plus the fields you want. Returns JSON with evidence and saves a `recipe_id`. |
-| `run_data` | Same fields again from a saved recipe. No AI. |
-| `run_many` | One table from up to 25 recipes, or one recipe across up to 25 pages of the same site. |
-| `find_apis` / `run_api` | Find and run ready-made APIs by name. |
-| `find_operations` | Find a recipe you saved before. |
-| `get_data_job` | Check on a long-running request. |
-| `investigate_site` / `get_site_investigation` | Report which fields and sources a public page exposes. |
+| You want to… | Use | AI? | Credits |
+|---|---|---|---|
+| Get fields from a page for the first time | `get_data` | Once, to learn the page | About 50 the first time |
+| Get the same fields again | `run_data` | No | 1 (5 with a browser) |
+| One table from many pages or saved recipes | `run_many` | No | 1 per row that succeeds |
+| Use a ready-made API (NOTAMs, podcasts, creators) | `find_apis` → `run_api` | No | 1 |
+| Find a recipe you saved before | `find_operations` | No | — |
+| Check on a long request | `get_data_job` | No | — |
+| See which fields and sources a page offers | `investigate_site` → `get_site_investigation` | — | — |
+
+Failed requests are free. Every result reports `usage.credits_charged`.
 
 ## Honest limits
 

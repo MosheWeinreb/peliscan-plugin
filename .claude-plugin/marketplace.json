@@ -2,7 +2,7 @@
   "name": "peliscan",
   "owner": { "name": "Peliscan", "url": "https://peliscan.com" },
   "metadata": {
-    "description": "Turn any public web page into a reusable data API for your agent."
+    "description": "Turn a website into your agent's API: ask once for fields, refresh them later with no AI."
   },
   "plugins": [
     {

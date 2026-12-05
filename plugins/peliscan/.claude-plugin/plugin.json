@@ -1,7 +1,7 @@
 {
   "name": "peliscan",
   "version": "0.3.0",
-  "description": "Turn any public web page into a reusable data API: structured JSON with source evidence, refreshed later with plain code and no AI.",
+  "description": "Turn a website into your agent's API: structured JSON with source evidence, refreshed later with plain code and no AI.",
   "author": {
     "name": "Peliscan",
     "url": "https://peliscan.com"
