@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/peliscan-logo.png" width="96" alt="Peliscan pelican logo">
+  <img src="assets/peliscan-logo.svg" width="96" alt="Peliscan pelican logo">
 </p>
 
 <h1 align="center">Peliscan</h1>
@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <a href="https://registry.modelcontextprotocol.io/"><img alt="MCP Registry" src="https://img.shields.io/badge/MCP%20Registry-com.peliscan%2Fpeliscan-0f766e"></a>
+  <a href="https://registry.modelcontextprotocol.io/"><img alt="MCP Registry" src="https://img.shields.io/badge/MCP%20Registry-com.peliscan%2Fpeliscan-f97926"></a>
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-blue"></a>
   <a href="https://github.com/MosheWeinreb/peliscan-plugin/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/MosheWeinreb/peliscan-plugin?style=social"></a>
 </p>
