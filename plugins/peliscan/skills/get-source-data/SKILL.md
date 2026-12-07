@@ -31,7 +31,8 @@ secret environment configuration for the local one).
 8. `status=job`: wait `poll_after_ms`, then `get_data_job` with the `job_id`. Never resubmit a pending
    job. If `research.steps` is present, report the latest recorded phase. A successful poll can still hold `status=failed`.
 9. Any other error: follow its `next_action`. `rate_limited`/`busy`: wait `retry_after_ms`, retry once.
-   `quota_exceeded`: stop and tell the user. `source_blocked`/`timeout`: report the data as unavailable.
+   `quota_exceeded`: stop and tell the user. `source_blocked`/`timeout` with `retryable=true`: call again
+   with `background=true` and poll `get_data_job`; until data comes back, report it as not yet retrieved.
 10. Original file: `get_data` with `delivery="original_file"` and the direct file URL, no
    instructions/schema/fields. It returns a publisher link plus size/hash, not a hosted copy.
 

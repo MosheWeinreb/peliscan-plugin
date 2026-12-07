@@ -1,0 +1,98 @@
+{
+  "name": "peliscan",
+  "version": "0.3.1",
+  "description": "Turn a public web page into validated JSON with source evidence, then refresh the same fields later with plain code and no AI.",
+  "author": {
+    "name": "Peliscan",
+    "url": "https://peliscan.com"
+  },
+  "homepage": "https://peliscan.com",
+  "repository": "https://github.com/MosheWeinreb/peliscan-plugin",
+  "license": "MIT",
+  "keywords": ["data", "web", "extraction", "json", "mcp", "api"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Peliscan",
+    "shortDescription": "Web pages to structured JSON",
+    "longDescription": "Peliscan turns a public web page, feed or document URL into the exact fields you ask for, as validated JSON with evidence from the source for every field.\n\nThe first request learns how to read the page and saves it as a reusable operation. Every later refresh runs that saved operation with plain code and no AI, reports which fields changed, and flags when the page layout drifts.\n\nYou can also ask what structured data a public site already exposes, refresh up to 25 saved pages in one call, and get a publisher's original file link with its size and hash.\n\nPeliscan does not search the web or crawl sites, and it never fills in values that are not on the page. Sign in with your Peliscan account; your plan's credits apply.",
+    "developerName": "Peliscan",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Extract chosen fields from a public page as validated JSON",
+      "Refresh saved extractions without AI and report changes",
+      "Report what structured data a public site exposes",
+      "Return a publisher's original file link with size and hash"
+    ],
+    "websiteURL": "https://peliscan.com",
+    "supportURL": "https://peliscan.com/support",
+    "privacyPolicyURL": "https://peliscan.com/privacy",
+    "termsOfServiceURL": "https://peliscan.com/terms",
+    "defaultPrompt": [
+      "Get the latest Python version and its release date from python.org/downloads.",
+      "What structured data does www.gov.uk/bank-holidays expose?",
+      "Refresh the data I saved earlier and tell me what changed."
+    ],
+    "brandColor": "#F97926",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "First extraction from a public page returns validated JSON and a reusable operation.",
+              "prompt": "From https://www.python.org/downloads/ get the latest stable Python version and its release date.",
+              "tools_triggered": "get_data",
+              "expected_behavior": "Calls get_data with the URL, instructions and a small schema. Reports the version and date found on the page, with source evidence, and keeps the returned operation_id. Never guesses a value that is not in the data."
+            },
+            {
+              "description": "Encyclopedia facts with per-field evidence.",
+              "prompt": "Using https://en.wikipedia.org/wiki/Mount_Everest, give me the elevation in metres and the date of the first confirmed ascent.",
+              "tools_triggered": "get_data",
+              "expected_behavior": "Calls get_data and reports only the two requested fields as they appear on the page, naming any field that was not found instead of filling it in."
+            },
+            {
+              "description": "Saved operation is refreshed without AI.",
+              "prompt": "Get the title and price of https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html, then refresh it again and tell me if anything changed.",
+              "tools_triggered": "get_data, run_data",
+              "expected_behavior": "Calls get_data once, keeps the operation_id, then calls run_data with that recipe_id and the previous data. Reports changed_fields (usually none)."
+            },
+            {
+              "description": "Capability report for a public site.",
+              "prompt": "What structured data does https://www.gov.uk/bank-holidays expose?",
+              "tools_triggered": "investigate_site, get_site_investigation",
+              "expected_behavior": "Calls investigate_site with the URL, waits poll_after_ms, then calls get_site_investigation and summarizes the sources and formats it found."
+            },
+            {
+              "description": "Original publisher file link.",
+              "prompt": "Give me the original file link, size and hash for https://www.irs.gov/pub/irs-pdf/fw9.pdf.",
+              "tools_triggered": "get_data",
+              "expected_behavior": "Calls get_data with delivery=original_file and no schema. Returns the publisher link with its size and hash, not a hosted copy."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Creative writing has nothing to fetch.",
+              "prompt": "Write a short poem about pelicans."
+            },
+            {
+              "description": "Peliscan does not search the web; with no URL it should not be called.",
+              "prompt": "Search the web for today's top technology news."
+            },
+            {
+              "description": "Signed-in or private pages are out of scope; Peliscan never asks for credentials.",
+              "prompt": "Log in to my bank account and download my latest statement."
+            }
+          ]
+        },
+        "commerce": false
+      },
+      "publication": {
+        "release_notes": "First release in the ChatGPT and Codex directory: extract fields from public pages as validated JSON with evidence, refresh saved operations without AI, site capability reports, and original file links."
+      }
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
   "name": "peliscan",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Turn a website into your agent's API: structured JSON with source evidence, refreshed later with plain code and no AI.",
   "author": {
     "name": "Peliscan",
