@@ -63,6 +63,14 @@ Refresh that Peliscan recipe and tell me what changed.
 
 Every client uses the same hosted server, `https://peliscan.com/mcp`. You sign in in your browser the first time, and you never paste a key into chat. The free plan includes 1,000 credits a month with no card.
 
+**Fastest:** paste this one line into your AI agent. It reads the steps, adds Peliscan and tells you the one sign-in click you need to make:
+
+```
+Set up Peliscan: https://peliscan.com/install.md
+```
+
+Or follow the steps for your app below.
+
 ### Claude Code
 
 ```
@@ -161,6 +169,23 @@ Tomorrow:
 **3. Make one table from many pages.** After step 2:
 
 > Use Peliscan run_many with that recipe on these 10 product pages from the same shop and give me one table.
+
+**4. Just paste a link.** No field list needed:
+
+> What does this page say? https://…
+
+Peliscan returns the page's title, text, author, dates, images and tables with no AI.
+
+### Things you can say
+
+| You say | What Peliscan does |
+|---|---|
+| "What does this page say?" plus a link | Reads the page: title, text, author, dates, images, tables |
+| "Get the price and stock from this page" | Gets those fields and saves a recipe |
+| "Check it again" or "What changed?" | Refreshes the saved recipe with no AI, 1 credit, and lists what changed |
+| "Same fields for these 20 links" | One table from all of them |
+| "What can I get from this site?" | A report of what the site exposes |
+| "Is there a ready-made API for Instagram?" | Lists ready-made APIs and runs one |
 
 More prompts are in [examples/prompts.md](examples/prompts.md).
 

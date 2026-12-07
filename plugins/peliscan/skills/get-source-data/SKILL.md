@@ -1,6 +1,6 @@
 ---
 name: get-source-data
-description: Use Peliscan when the user wants specific fields from a public web page, feed or document URL, wants the same fields again later, wants an original publisher file, or asks what a public site exposes. Returns validated JSON with per-field evidence and a reusable operation_id.
+description: Use Peliscan when the user pastes a link and wants what the page says, or wants specific fields from a public web page, feed, PDF or document URL; when your own web fetch fails, is refused, times out or returns an empty or script-only page; when the user wants the same data again later (a recheck, a price or change watch) or the same fields from many pages; or wants an original publisher file or to know what a public site exposes. Returns validated JSON with per-field evidence and a reusable operation_id. Needs a URL; it does not search the web.
 ---
 
 Tools: `get_data`, `run_data`, `run_many`, `find_operations`, `get_data_job`, `find_apis`, `run_api`, `investigate_site`, `get_site_investigation`.
@@ -16,9 +16,9 @@ secret environment configuration for the local one).
 2. Maybe saved already? Call `find_operations` with the exact `url` (or `recipe_id` alone to inspect
    its `output_schema`). Use `find_apis` to discover reviewed sources and `run_api` to run one by name.
    A standard HTTP refresh costs 1 credit. New learning costs about 50 credits plus the fetch.
-3. First time: call `get_data` with `url`, precise `instructions`, and an `output_schema` when the
-   shape is known (put identity, period and units in it). Use `fields` only for grounded selectors you
-   already have. Keep `save_recipe=true`.
+3. First time: call `get_data` with `url`. A bare URL returns the page's text, metadata, media and tables
+   with no AI. For specific fields add precise `instructions` and an `output_schema` when the shape is
+   known (identity, period, units). Use `fields` only for grounded selectors. Keep `save_recipe=true`.
 4. Keep the returned `operation_id` (= `recipe_id`) together with the instructions/schema you used.
 5. Every later refresh: `run_data` with `recipe_id=<operation_id>` and `previous_data=<last data>`. It
    never calls AI. Report `changed_fields`; if `drift` is `suspected`, name the `lost_fields`.
