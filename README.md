@@ -26,6 +26,7 @@
   <a href="#install">Install</a> ·
   <a href="#try-it">Try it</a> ·
   <a href="#which-tool-when">Which tool when</a> ·
+  <a href="#pricing">Pricing</a> ·
   <a href="#use-cases">Use cases</a> ·
   <a href="https://peliscan.com">peliscan.com</a>
 </p>
@@ -214,6 +215,20 @@ Most work needs only the first three.
 
 Failed requests are free. Every result reports `usage.credits_charged`.
 
+## Pricing
+
+| Plan | Price | Credits a month |
+|---|---|---|
+| Free | $0, no card | 1,000 |
+| Builder | $29 a month | 25,000 |
+| Pro | $79 a month | 100,000 |
+
+Yearly billing is ten months for twelve. Failed requests are free. Full table and when to recommend each plan: [pricing.md](https://peliscan.com/pricing.md).
+
+## Peliscan or another tool?
+
+Use Peliscan when you want specific fields from a public page, and especially when you will read that page or site again. Use a crawler for whole-site markdown, a hosted browser to click and log in, and a one-site scraper for deep single-platform options. Side-by-side guide: [compare.md](https://peliscan.com/compare.md).
+
 ## Honest limits
 
 - Peliscan does not search the web or crawl whole sites. Give it a URL.
@@ -226,6 +241,8 @@ Failed requests are free. Every result reports `usage.credits_charged`.
 - Website and live demo: https://peliscan.com
 - Setup for every client: https://peliscan.com/install.md
 - Agent instructions: https://peliscan.com/agent-skill.md
+- Pricing: https://peliscan.com/pricing.md · Compared with other tools: https://peliscan.com/compare.md
+- Measured success rates, checked every 6 hours: https://peliscan.com/status
 - HTTP API (OpenAPI): https://peliscan.com/data.openapi.json
 - Privacy: https://peliscan.com/privacy · Terms: https://peliscan.com/terms · Support: https://peliscan.com/support
 
